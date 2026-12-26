@@ -1,0 +1,9 @@
+/target
+node_modules
+/web/dist
+/web/src/engine
+*.tsbuildinfo
+__pycache__
+.pytest_cache
+*.so
+.DS_Store
