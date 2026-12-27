@@ -1,0 +1,19 @@
+[package]
+name = "nordrates-python"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "nordrates"
+crate-type = ["cdylib"]
+doc = false
+
+[dependencies]
+anyhow = "1"
+engine = { package = "nordrates", path = ".." }
+jiff = { version = "1.1.1", default-features = false, features = ["std"] }
+pyo3 = { version = "0.30", features = ["abi3-py310", "anyhow"] }
+serde = "1"
+serde_json = "1"

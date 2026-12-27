@@ -1,0 +1,527 @@
+:root {
+  --paper: #f2f7f3;
+  --sheet: #fbfdfb;
+  --ink: #10261c;
+  --soft: #4b6357;
+  --line: #cfdcd3;
+  --new: #0b6b45;
+  --old: #d0621a;
+  --then: #6b4fc0;
+  --field: #dcebe1;
+  --field-ink: #084d32;
+  --serif: 'Hedvig Letters Serif Variable', Georgia, serif;
+  color-scheme: light dark;
+  font: 1rem/1.55 'Instrument Sans Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1a16;
+    --sheet: #15231d;
+    --ink: #e4efe8;
+    --soft: #9db3a7;
+    --line: #2b3e35;
+    --new: #3da577;
+    --old: #e0762f;
+    --then: #9a80ec;
+    --field: #1f3a2e;
+    --field-ink: #a5e2c4;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header,
+main,
+footer {
+  max-width: 77rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.1rem;
+}
+
+a {
+  color: var(--new);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.4rem;
+}
+
+nav a {
+  color: var(--soft);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.3rem);
+  line-height: 1.08;
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 46rem;
+}
+
+section {
+  padding-block: 2.5rem;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+}
+
+table,
+.legend,
+.field,
+svg text,
+.answer {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--then);
+  outline-offset: 2px;
+}
+
+/* Fields */
+
+.sentence {
+  font-size: 1.2rem;
+  line-height: 2.05;
+}
+
+.field {
+  white-space: nowrap;
+}
+
+.field input,
+input.date {
+  font: inherit;
+  color: var(--field-ink);
+  background: var(--field);
+  border: 0;
+  border-bottom: 2px solid var(--new);
+  border-radius: 4px 4px 0 0;
+  padding: 0.1rem 0.35rem;
+}
+
+.field input {
+  width: calc(var(--length) + 0.7rem);
+  min-width: 2.2rem;
+  text-align: right;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--old);
+}
+
+input.date {
+  width: 9.6rem;
+}
+
+/* The mortgage */
+
+.leave {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+  gap: 2rem 3.5rem;
+  padding-top: 1.75rem;
+}
+
+.months {
+  grid-column: 1 / -1;
+}
+
+.answer {
+  margin: 1.6rem 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.answer strong {
+  display: block;
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 3.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.4rem 0 0;
+  font-size: 0.95rem;
+}
+
+.rules div {
+  border-top: 2px solid var(--tone);
+  padding-top: 0.5rem;
+}
+
+.rules .applies {
+  border-top-width: 6px;
+}
+
+.rules dt {
+  font-weight: 650;
+}
+
+.rules .applies dt::after {
+  content: ' (yours)';
+}
+
+.rules dd {
+  margin: 0;
+  color: var(--soft);
+}
+
+.mistake {
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--old);
+  background: var(--sheet);
+}
+
+/* Charts */
+
+.old {
+  --tone: var(--old);
+}
+
+.new,
+.now,
+.stibor {
+  --tone: var(--new);
+}
+
+.then,
+.swestr {
+  --tone: var(--then);
+}
+
+figure {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+
+svg text {
+  font-size: 0.8rem;
+  fill: var(--soft);
+}
+
+svg.pick {
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.5rem;
+  min-height: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.legend .where {
+  min-width: 9.5rem;
+  color: var(--soft);
+}
+
+.legend i {
+  display: inline-block;
+  width: 1.1rem;
+  height: 3px;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  background: var(--tone);
+}
+
+.grid line {
+  stroke: var(--line);
+}
+
+.line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.assumed {
+  stroke-dasharray: 5 5;
+}
+
+.cross {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+
+circle {
+  fill: var(--tone);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.engraving .all path {
+  fill: none;
+  stroke: var(--new);
+  stroke-width: 0.6;
+  opacity: 0.5;
+}
+
+.engraving .pointed {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.engraving .line {
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+details {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+summary {
+  color: var(--soft);
+  cursor: pointer;
+}
+
+/* Tables */
+
+.scroll {
+  overflow-x: auto;
+}
+
+details .scroll {
+  max-height: 20rem;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.35rem 0.9rem 0.35rem 0;
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+thead th {
+  font-size: 0.88rem;
+  color: var(--soft);
+  vertical-align: bottom;
+}
+
+tbody tr,
+tfoot tr {
+  border-top: 1px solid var(--line);
+}
+
+th small {
+  color: var(--soft);
+}
+
+/* The market */
+
+.market {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 2rem 3.5rem;
+}
+
+.quotes {
+  width: 100%;
+}
+
+.quotes td {
+  padding-right: 0;
+}
+
+.shape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.shape legend {
+  float: left;
+  padding: 0;
+  margin-right: 1rem;
+}
+
+.shape input {
+  accent-color: var(--new);
+}
+
+.book table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.book tfoot {
+  font-weight: 650;
+}
+
+.book tfoot th,
+.book tfoot td {
+  font-weight: 650;
+}
+
+.risk .bar {
+  position: relative;
+  width: 45%;
+  min-width: 11rem;
+  background: linear-gradient(var(--soft), var(--soft)) center / 1px 100% no-repeat;
+}
+
+.risk .bar i {
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+}
+
+.risk .gain {
+  left: calc(50% + 1px);
+  background: var(--new);
+  border-radius: 0 4px 4px 0;
+}
+
+.risk .loss {
+  right: 50%;
+  background: var(--old);
+  border-radius: 4px 0 0 4px;
+}
+
+.code {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+}
+
+.code h2 {
+  grid-column: 1 / -1;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+footer {
+  padding-block: 1.5rem 3rem;
+  font-size: 0.88rem;
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  max-width: 62rem;
+}
+
+@media (max-width: 60rem) {
+  .leave,
+  .market,
+  .code {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  header,
+  main,
+  footer {
+    padding-inline: 1rem;
+  }
+
+  .rules {
+    grid-template-columns: 1fr;
+  }
+
+  .risk .bar {
+    min-width: 5rem;
+  }
+
+  .risk th,
+  .risk td {
+    padding-right: 0.5rem;
+    font-size: 0.88rem;
+  }
+}
