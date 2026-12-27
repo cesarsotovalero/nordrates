@@ -1,0 +1,43 @@
+# How each market writes its contracts. Most mistakes in rates code are mistakes in this kind of table, so it is data,
+# apart from the code, and tests/quantlib compares every line of it with QuantLib.
+#
+# spot    business days between a trade and its start
+# fixed   day count of the fixed leg of swaps on a term rate, which pays once a year
+# delay   business days between the end of a period and its payment, for swaps on the overnight rate
+
+[SEK]
+calendar = "Sweden"
+spot = 2
+fixed = "30E/360"
+overnight = { name = "SWESTR", count = "ACT/360", delay = 1 }
+term = [{ name = "STIBOR-3M", months = 3, count = "ACT/360" }]
+
+[NOK]
+calendar = "Norway"
+spot = 2
+fixed = "30E/360"
+overnight = { name = "NOWA", count = "ACT/365", delay = 2 }
+term = [
+  { name = "NIBOR-3M", months = 3, count = "ACT/360" },
+  { name = "NIBOR-6M", months = 6, count = "ACT/360" },
+]
+
+[DKK]
+calendar = "Denmark"
+spot = 2
+fixed = "30E/360"
+overnight = { name = "DESTR", count = "ACT/360", delay = 1 }
+term = [
+  { name = "CIBOR-3M", months = 3, count = "ACT/360" },
+  { name = "CIBOR-6M", months = 6, count = "ACT/360" },
+]
+
+[EUR]
+calendar = "Euro"
+spot = 2
+fixed = "30E/360"
+overnight = { name = "ESTR", count = "ACT/360", delay = 1 }
+term = [
+  { name = "EURIBOR-3M", months = 3, count = "ACT/360" },
+  { name = "EURIBOR-6M", months = 6, count = "ACT/360" },
+]

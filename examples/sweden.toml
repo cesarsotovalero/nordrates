@@ -1,0 +1,22 @@
+# Swedish krona on 30 November 2026, from public sources only. data/README.md explains how.
+# Rates are in percent, and the basis is in hundredths of a percent.
+name = "Sweden"
+date = "2026-11-30"
+shape = "smooth"
+
+[quotes]
+# Swaps of a fixed rate against STIBOR, taken back out of the curve that EIOPA publishes for insurers.
+"SEK STIBOR-3M 2Y" = 2.791
+"SEK STIBOR-3M 3Y" = 2.837
+"SEK STIBOR-3M 5Y" = 2.907
+"SEK STIBOR-3M 10Y" = 3.067
+
+# How much more STIBOR pays than SWESTR. Nobody publishes this quote for free. EIOPA uses half of the average
+# difference in the last twelve months, which it rounds to 11, so this file uses 22 for all terms.
+"SEK STIBOR-3M/SWESTR 2Y" = 22
+"SEK STIBOR-3M/SWESTR 5Y" = 22
+"SEK STIBOR-3M/SWESTR 10Y" = 22
+
+# The next three months: the yield of Treasury bills that the Riksbank published for this day, and STIBOR 22 above it.
+"SEK SWESTR 3M" = 2.156
+"SEK STIBOR-3M" = 2.376

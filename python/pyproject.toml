@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.17,<2"]
+build-backend = "maturin"
+
+[project]
+name = "nordrates"
+version = "0.1.0"
+description = "Curves, swaps, bonds and mortgages of the Nordic interest rate markets, with risk by automatic differentiation"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "César Soto Valero" }]
+classifiers = ["Programming Language :: Rust", "Topic :: Office/Business :: Financial"]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10", "QuantLib==1.44.1"]

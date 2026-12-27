@@ -1,0 +1,34 @@
+# A made-up holding of real bonds. The amounts are in kronor, and a negative amount pays the fixed rate.
+# Yields are those of 30 November 2026 that the Riksbank publishes for bonds of 2, 5 and 10 years, on a straight line
+# between them, and not the prices of these very bonds.
+
+[[bond]]
+name = "Covered bond, SCBC 150"
+coupon = 4.0
+maturity = "2029-05-23"
+yield = 3.020
+amount = 400_000_000
+
+[[bond]]
+name = "Covered bond, SCBC 152"
+coupon = 3.0
+maturity = "2031-04-16"
+yield = 3.199
+amount = 600_000_000
+
+[[bond]]
+name = "Government bond, SGB 1067"
+coupon = 2.5
+maturity = "2036-10-15"
+yield = 2.974
+amount = 300_000_000
+
+[[trade]]
+instrument = "SEK STIBOR-3M 3Y"
+rate = 2.84
+amount = -400_000_000
+
+[[trade]]
+instrument = "SEK STIBOR-3M 5Y"
+rate = 2.90
+amount = -500_000_000
